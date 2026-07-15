@@ -1,57 +1,167 @@
-﻿# MCP Playwright Project
+**📌 Objective**
 
-This project demonstrates how to build and run browser automation tests with Playwright and TypeScript using a clean page-object-based structure.
+The goal of this project is to demonstrate how Agentic AI can transform the software testing lifecycle by combining Planner, Generator, and Healer AI agents with Playwright, TypeScript, and Model Context Protocol (MCP) to build an intelligent, scalable, and maintainable automation framework.
 
-## What this project implements
+**🤖 AI-Powered Playwright MCP Project**
 
-- A Playwright test setup with TypeScript and the @playwright/test runner
-- Page Object Model (POM) classes for reusable UI interactions
-- A sample SauceDemo login flow covering successful authentication
-- Test data loaded from JSON files instead of hard-coded values
-- A simple fixture-based structure to keep tests organized and maintainable
+This project demonstrates an AI-driven Software Testing Workflow built using Playwright, TypeScript, Model Context Protocol (MCP), and GitHub Copilot. Instead of using AI only for code generation, this framework introduces specialized AI agents that collaborate to plan, generate, execute, and heal automated test cases.
 
-## Project structure
+**🚀 What this project implements**
 
-- src/pages/ - Page Object classes such as LoginPage and InventoryPage
-- src/fixtures/ - Shared test fixtures
-- src/utils/ - Helper utilities for future test logic
-- tests/ - End-to-end spec files
-- tests/data/ - External JSON test data
-- specs/ - Planning documents and test scenarios
+-Playwright automation framework with TypeScript and @playwright/test.
+-Model Context Protocol (MCP) integration for AI-assisted development.
+-Planner Agent to analyze requirements and create structured test plans.
+-Generator Agent to generate Playwright test scripts based on the planner's output.
+-Healer Agent to analyze failed executions and suggest or apply locator/test fixes.
+-Page Object Model (POM) for reusable and maintainable UI interactions.
+-Test data management using external JSON files.
+-Fixture-based architecture for scalable test execution.
+-GitHub Copilot integration to accelerate development and improve productivity.
 
-## How the implementation works
+**📂 Project Structure**
 
-1. Playwright opens the application in a browser.
-2. Tests interact with the UI through page objects rather than inline selectors.
-3. Authentication steps are encapsulated in page methods like loginAs().
-4. Assertions validate expected UI state such as the inventory page being visible.
-5. Test data is loaded from JSON so scenarios are easy to extend.
+Playwright_MCP_Project
+│
+├── planner.agent.md            # Planner Agent instructions
+├── generator.agent.md          # Generator Agent instructions
+├── healer.agent.md             # Healer Agent instructions
+│
+├── src
+│   ├── pages                   # Page Object Model classes
+│   ├── fixtures                # Shared Playwright fixtures
+│   ├── utils                   # Helper utilities
+│   └── components              # Reusable UI components (optional)
+│
+├── tests
+│   ├── specs                   # End-to-end Playwright tests
+│   └── data                    # JSON test data
+│
+├── specs                       # Requirements and planning documents
+│
+├── playwright.config.ts
+├── package.json
+└── README.md
 
-## Example flow
+**🧠 AI Agent Workflow**
 
-The current example validates the SauceDemo login flow:
-- Open the login page
-- Enter the standard user credentials
-- Submit the login form
-- Confirm that the inventory page appears
+The framework follows a multi-agent workflow where each agent has a dedicated responsibility.
 
-## Tech stack
+Requirement / User Story
+          │
+          ▼
+   Planner Agent
+          │
+          ▼
+ Generates Test Plan
+          │
+          ▼
+  Generator Agent
+          │
+          ▼
+Creates Playwright Tests
+          │
+          ▼
+ Execute Test Suite
+          │
+          ▼
+   Test Passed?
+     │        │
+    Yes      No
+     │        │
+     ▼        ▼
+   Report   Healer Agent
+                │
+                ▼
+Analyzes Failures
+                │
+                ▼
+Suggests / Applies Fixes
+                │
+                ▼
+ Re-run Test Suite
 
-- Playwright
-- TypeScript
-- Node.js
-- @playwright/test
+**⚙️ How the implementation works**
 
-## Running tests
+**1. Planner Agent**
 
-Run the test suite with:
+The Planner Agent receives a requirement or user story and:
+-Understands business requirements
+-Identifies test scenarios
+-Creates positive and negative test cases
+-Suggests edge cases
+-Produces a structured implementation plan
 
-```bash
-npx playwright test
-```
+**2. Generator Agent**
 
-For a single browser run:
+The Generator Agent consumes the planner's output and:
+-Generates Playwright test scripts
+-Creates Page Object classes
+-Uses reusable locators
+-Generates assertions
+Follows framework coding standards
+Playwright Execution
+Playwright executes the generated tests by:
+Launching the browser
+Performing user actions
+Validating expected application behavior
+Producing execution reports
 
-```bash
-npx playwright test --project=chromium
-```
+**3. Healer Agent**
+
+When a test fails, the Healer Agent:
+-Reviews execution logs
+-Analyzes Playwright error messages
+-Detects broken or unstable locators
+-Suggests improved selectors
+-Recommends test fixes or self-healing updates
+
+**🛒 Example Test Flow**
+
+Current implementation demonstrates the SauceDemo login scenario.
+-Open SauceDemo application
+-Enter valid credentials
+-Click Login
+-Verify Inventory page is displayed
+-If execution fails, the Healer Agent analyzes the failure and recommends corrective actions
+
+**📦 Tech Stack**
+
+-Playwright
+-TypeScript
+-Node.js
+-@playwright/test
+-Model Context Protocol (MCP)
+-GitHub Copilot
+-AI Agents (Planner, Generator, Healer)
+
+📈 Key Features
+AI-assisted test planning
+Automated Playwright test generation
+Self-healing recommendations for failed tests
+Page Object Model architecture
+Externalized test data (JSON)
+Reusable fixtures
+Scalable project structure
+Clean and maintainable codebase
+
+**▶️ Running Tests**
+
+1.Run the complete test suite:
+
+-npx playwright test
+
+2.Run on Chromium only:
+
+-npx playwright test --project=chromium
+
+3.Run a specific test file:
+
+-npx playwright test tests/specs/login.spec.ts
+
+4.Run in headed mode:
+
+-npx playwright test --headed
+
+5.Generate and view the HTML report:
+
+-npx playwright show-report
